@@ -4146,6 +4146,7 @@ function show(i){
   if(name==='device'){if(started&&window.__reset)window.__reset();else start3d();}
   document.querySelectorAll('.frame.big').forEach(f=>f.classList.remove('big'));
   if(name==='manage') admin.go(0); else admin.stop();
+  if(name==='people') people.start(); else people.stop();
 }
 $('prev').onclick=()=>show(cur-1);
 $('next').onclick=()=>show(cur+1);
@@ -4375,8 +4376,8 @@ document.querySelectorAll('.comic .frame').forEach(f=>f.addEventListener('click'
 document.querySelectorAll('.slide img:not([alt="配布漫画"])').forEach(im=>{const src=im.getAttribute('src');let n=0;
   const retry=()=>{if(n++<3)setTimeout(()=>{im.src=src+'?r='+n;},800);};
   im.addEventListener('error',retry);if(im.complete&&!im.naturalWidth)retry();});
-/* ---- 登場人物：押すと情報が出る ---- */
-(function(){
+/* ---- 登場人物：開いて5秒で左から順に自動で選ぶ。押したら自動は止まる ---- */
+const people=(function(){
   const info=$('info'),figs=[...$('figs').children];
   const home='<p class="where">東京圏の金属加工会社</p><h3>AXT</h3><dl class="co"><dt>従業員</dt><dd>80人</dd><dt>事業</dt><dd>プレス板金、曲げ、切削部品の加工</dd><dt>舞台の部署</dt><dd>検査品質課</dd></dl>';
   const P=[
@@ -4396,7 +4397,11 @@ document.querySelectorAll('.slide img:not([alt="配布漫画"])').forEach(im=>{c
   function pick(i){sel=sel===i?-1:i;figs.forEach((f,k)=>{f.setAttribute('aria-pressed',k===sel);f.classList.toggle('dim',sel>=0&&k!==sel);});
     info.innerHTML=sel<0?home:'<h3>'+P[sel][0]+'</h3><p><b>'+P[sel][1]+'</b><br>'+P[sel][2]+'</p><div class="story">'+P[sel][3].map(t=>'<p>'+t+'</p>').join('')+'</div>';
     info.classList.remove('in');void info.offsetWidth;info.classList.add('in');}
-  figs.forEach((f,i)=>f.onclick=()=>pick(i));pick(-1);
+  let tm=0;
+  const stop=()=>{clearTimeout(tm);tm=0;};
+  const auto=(i,ms)=>{stop();tm=setTimeout(()=>{if(i<figs.length){pick(i);auto(i+1,12000);}else{pick(sel);auto(0,5000);}},ms);};
+  figs.forEach((f,i)=>f.onclick=()=>{stop();pick(i);});pick(-1);
+  return {start(){if(sel>=0)pick(sel);auto(0,5000);},stop};
 })();
 fit();
 const first=slides.findIndex(s=>s.dataset.name===location.hash.slice(1));
