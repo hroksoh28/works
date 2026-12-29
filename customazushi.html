@@ -218,7 +218,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .mb.red{background:var(--red);color:#fff;font-size:14px;box-shadow:0 2px 4px rgba(43,26,18,.3),inset 0 0 0 3px var(--yellow)}
 .mb.red small{color:#ffe08a}
 @media (prefers-reduced-motion:reduce){.track,.belt{animation-play-state:paused}}
-.tagcard.long{left:16px;width:176px}.tagcard.long b{font-size:14.5px}
 .mb.red{font-size:13px}.mb.y2{font-size:10px}
 </style>
 </head>
@@ -2767,15 +2766,15 @@ function offerCard(b,topId,added,onAdd,onUndo){
 
 /* ---------- 1 レーン ---------- */
 /* レーンに流す皿。まぐろ以外も、つくる画面と同じ部品で描く */
-const LANE_ITEMS = [[['maguro']],[['engawa'],'oroshi'],[['salmon']],[['ebi']],[['maguro'],'negi'],[['tamago']],[['salmon'],'cheese'],[['ika']],[['hamburg'],'oroshi'],[['engawa']]];
+const LANE_ITEMS = [[['maguro']],[['engawa'],'oroshi','おろしえんがわ'],[['salmon']],[['ebi']],[['maguro'],'negi','ねぎまぐろ'],[['tamago']],[['salmon'],'cheese','チーズサーモン'],[['ika']],[['hamburg'],'oroshi','おろしハンバーグ'],[['engawa']]];
 function laneTrack(){
   const track=put(scr,'div','track'), keep=S, step=208, span=step*LANE_ITEMS.length;
   track.style.setProperty('--span',-span+'px');
-  for(let r=0;r<2;r++) LANE_ITEMS.forEach(([ns,top],i)=>{
+  for(let r=0;r<2;r++) LANE_ITEMS.forEach(([ns,top,label],i)=>{
     S={...fresh(),netas:ns,top:top||null};
     const it=put(track,'div','item',{left:(r*LANE_ITEMS.length+i)*step});
     const box=put(it,'div','mini'), su=put(box,'div','sushi'); drawSushi(su);
-    put(it,'div','tagcard'+(dishName().length>8?' long':''),{},`<b>${dishName()}</b><span>${price()}円</span>`);
+    put(it,'div','tagcard',{},`<b>${label||dishName()}</b><span>${price()}円</span>`);
   });
   S=keep;
 }
