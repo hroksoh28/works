@@ -191,6 +191,11 @@ button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 </section>
 
 </div></div>
+<style id="mobfix">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.rot{display:block;position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:15px;font-weight:700;line-height:1.6;pointer-events:none}.nav button{padding:10px 24px}}
+@media (orientation:landscape) and (max-height:500px){.viewport{height:100%}.nav{position:static;height:0}.nav button{position:fixed;top:50%;transform:translateY(-50%);z-index:20;padding:14px 8px;font-size:13px;background:rgba(23,24,26,.75);color:#fff}#prev{left:calc(6px + env(safe-area-inset-left,0px))}#next{right:calc(6px + env(safe-area-inset-right,0px))}#pos{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:8px;font-size:12px;z-index:20}}
+</style><div class="rot">スマホを横向きにすると大きく見られます</div>
 <div class="nav"><button type="button" id="prev">前へ</button><span id="pos"></span><button type="button" id="next">次へ</button></div>
 <script>
 const $=i=>document.getElementById(i),deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0;
