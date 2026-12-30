@@ -208,11 +208,23 @@ html{scroll-behavior:smooth}
 .f-bb .m{width:118%;right:-9%;top:37%}.f-bb .w{width:200%;left:-50%}.f-su .m{width:112%;right:-6%;top:31%}.f-ib .a{width:100%;height:64%;top:auto;bottom:0}.f-ib .s{-webkit-clip-path:polygon(0 0,100% 0,100% 36%,0 46%);clip-path:polygon(0 0,100% 0,100% 36%,0 46%)}.f-ib .m{left:6.5%;top:43%;width:43%}
 .tb{gap:6px 18px}.tb button{font-size:14px}
 .now1,.gr{grid-template-columns:minmax(0,1fr)}.now1 h3{margin-bottom:8px}.gr li{grid-template-columns:5.8em minmax(0,1fr)}}
+/* PCは横に余白を取る */
+@media (min-width:761px){#top{--w:min(1040px,76%)}#top>.hd{width:calc(100% - 2*var(--g))}
+.nm0 h1{font-size:clamp(46px,6.4vw,88px)}.nm0{padding-top:clamp(26px,4vw,60px)}.h{font-size:clamp(28px,2.7vw,38px)}
+#top .row{gap:clamp(44px,5vw,76px) clamp(26px,3.4vw,48px);padding-top:clamp(26px,2.8vw,40px)}.row .bx:nth-child(-n+4) b.nm{font-size:clamp(18px,1.5vw,22px)}.row .bx:nth-child(n+5) b.nm{font-size:17px}.row .bx:nth-child(n+5) small{font-size:14px}
+#works{margin-top:clamp(90px,10vw,150px)}.now1 h3{font-size:clamp(38px,4.6vw,64px)}.now1{padding:clamp(24px,3vw,40px)}.gr{column-gap:clamp(36px,5vw,72px)}.gr li{grid-template-columns:6.4em minmax(0,1fr)}.gr li div{font-size:17px}}
+/* 上に固定したタブ */
+#top>.hd{position:sticky;top:0;z-index:20;width:100%;max-width:none;padding:10px var(--g);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hd .hn0{font-weight:700;font-size:16px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.hd.go .hn0{opacity:1;visibility:visible;transition:opacity .2s}
+.hd nav{position:relative;gap:4px}.hd nav a{padding:9px 14px;font-size:15px;font-weight:700;color:var(--mute);border-radius:99px;transition:color .2s,background .2s}.hd nav a:hover{text-decoration:none;color:var(--ink)}.hd nav a[aria-current]{color:#fff;background:var(--ink)}
+#works{scroll-margin-top:92px}.cr{scroll-margin-top:0}
+.nm0 p{text-align:right}
+@media (max-width:760px){#top>.hd{padding:8px var(--g)}.hd nav a{padding:9px 13px;font-size:14px}.hd nav{margin-right:-6px}.nm0{flex-direction:column;align-items:flex-start;gap:12px}.nm0 p{text-align:left;font-size:14px}}
 </style></head><body>
 
 <main id="top">
-<header class="hd"><p>芝浦工業大学 デザイン工学部 3年</p><nav><a href="#works">作品</a><a href="#career">経歴</a></nav></header>
-<section class="nm0"><h1>廣岡爽汰</h1><p>UI/UXデザイン<br>サービスデザイン</p></section>
+<header class="hd"><a class="hn0" href="#top">廣岡爽汰</a><nav aria-label="ページ内の移動"><a href="#top" aria-current="true">ホーム</a><a href="#works">作品</a><a href="#career">経歴</a></nav></header>
+<section class="nm0"><h1>廣岡爽汰</h1><p>芝浦工業大学 デザイン工学部 3年<br>UI/UXデザイン サービスデザイン</p></section>
 <section class="ft" aria-label="おすすめの作品"><div class="fv">
  <a class="fs f-pf now" href="#pf-x"><img class="a" src="top/pf_bgm.0f6c6b59.webp" alt=""><i class="s"></i><picture><source media="(max-width:760px)" srcset="top/pf_tall.ae1fddf5.webp"><img class="m" src="top/pf_wide.5312c4d8.webp" alt=""></picture><i class="s2"></i><span class="tx"><b>検査記録リーダ<em>PF-X</em></b><span>紙の作業は変えずに、記録をデータ化</span><u>作品を見る</u></span></a>
  <a class="fs f-bb" href="bbaby.html" tabindex="-1"><img class="w" src="top/bb_wave.bec972e6.webp" alt=""><img class="m" src="top/bb_big.c01afc6d.webp" alt=""><span class="tx"><b><img src="top/bb_logow.8e240156.webp" alt="B!BABY"></b><span>モヤモヤを受け止められる人を<wbr>育てる体験型教材</span><u>作品を見る</u></span></a>
@@ -297,6 +309,10 @@ bx.forEach(o=>{const s=v=>o.classList.toggle('on',v);if(touch)touch.observe(o.qu
  o.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;if(!mouse){mouse=true;touch.disconnect();bx.forEach(b=>b.classList.remove('on'))}s(true)});
  o.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')s(false)});
  o.addEventListener('focus',()=>{if(o.matches(':focus-visible'))s(true)});o.addEventListener('blur',()=>{if(mouse)s(false)})});
+/* 今いる場所のタブに印を付ける */
+const hd=$('.hd'),tabs=[...hd.querySelectorAll('nav a')],marks=['.nm0','#works','#career'].map($);
+function spot(){if($('#top').hidden)return;const y=innerHeight*.4;let k=0;marks.forEach((m,i)=>{if(m.getBoundingClientRect().top<=y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=2;tabs.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));hd.classList.toggle('go',$('.nm0 h1').getBoundingClientRect().bottom<50)}
+addEventListener('scroll',spot,{passive:true});addEventListener('resize',spot);
 /* おすすめを順に切り替える。触っている間と、動きを減らす設定では止める */
 const fs=[...document.querySelectorAll('.fs')],tb=[...document.querySelectorAll('.tb button')],ft=$('.ft');let fi=0,hold=false;
 function show(i){fi=(i+fs.length)%fs.length;fs.forEach((a,k)=>{a.classList.toggle('now',k===fi);a.tabIndex=k===fi?0:-1});tb.forEach((b,k)=>b.setAttribute('aria-pressed',k===fi))}
@@ -316,4 +332,5 @@ $('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b
 let y0=0,cur=null;history.scrollRestoration='manual';
 function view(){const v=location.hash==='#pf-x';if(v===cur)return;const to=!v&&location.hash.length>1&&location.hash!=='#top'&&document.querySelector(location.hash);if(v&&cur!==null)y0=scrollY;$('#top').hidden=v;$('#pfx').hidden=!v;cur=v;last=-1;if(v)start();document.documentElement.style.scrollBehavior='auto';if(to)to.scrollIntoView();else scrollTo(0,v?0:y0);document.documentElement.style.scrollBehavior=''}
 addEventListener('hashchange',view);document.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>{location.hash=''});document.querySelectorAll('a[href="#pf-x"]').forEach(a=>{a.addEventListener('pointerenter',start);a.addEventListener('click',()=>{y0=scrollY})});view();
+document.querySelectorAll('#top a[href="#top"],#top a[href="#works"],#top a[href="#career"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');history.replaceState(null,'',id==='#top'?location.pathname+location.search:id);const t=id==='#top'?0:$(id).getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle($(id)).scrollMarginTop)||0);scrollTo({top:t,behavior:still?'auto':'smooth'})}));spot();
 </script></body></html>
