@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
-<title>検査記録リーダ PF-Xシリーズ（インターンシップ課題）</title>
+<meta name="robots" content="noindex"><meta name="description" content="検査記録リーダ PF-X。紙の作業は変えずに、記録をデータ化。"><title>検査記録リーダ PF-Xシリーズ（インターンシップ課題）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
 /* 製品と同じ色：実機の黒・銀の灰・状態の緑。横長のスライドを画面に合わせて縮める */
@@ -398,6 +398,10 @@ body{background:#17181A}
 body.turn{position:fixed;top:0;left:100vw;margin:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 body.turn .rot{left:auto;right:16px;bottom:6px;font-size:13px}body.turn .rot button{padding:8px 16px 9px}
 @media (orientation:landscape){body.turn{position:static;width:auto;height:100%;transform:none}}
+
+.nav{position:relative}.nav .bk{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:#fff;font-size:14px;font-weight:700;text-underline-offset:4px}
+@media (orientation:portrait) and (max-width:700px){.nav{position:static}.nav .bk{position:fixed;left:16px;top:calc(16px + env(safe-area-inset-top,0px));transform:none;padding:8px 0;z-index:20}}
+@media (orientation:landscape) and (max-height:500px){.nav{position:static}.nav .bk{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));top:6px;transform:none;padding:8px 6px;font-size:11px;background:rgba(23,24,26,.75);z-index:20;text-decoration:none}}
 </style><div class="viewport">
  <div class="deck" id="deck"><script>(function(){var d=document.getElementById('deck')||document.querySelector('.deck'),f=function(){var v=d.parentElement;d.style.transform='translate(-50%,-50%) scale('+Math.min(v.clientWidth/1280,v.clientHeight/720)+')'};f();addEventListener('resize',f);addEventListener('load',f)})()</script>
 
@@ -508,7 +512,7 @@ body.turn .rot{left:auto;right:16px;bottom:6px;font-size:13px}body.turn .rot but
  </div>
 </div>
 <div class="rot"><button type="button">横にして大きく見る</button></div>
-<div class="nav"><button type="button" id="prev">前へ</button><span id="pos">読み込み中</span><button type="button" id="next">次へ</button></div>
+<div class="nav"><a class="bk" href="./#works">作品一覧へ</a><button type="button" id="prev">前へ</button><span id="pos">読み込み中</span><button type="button" id="next">次へ</button></div>
 
 <script>/**
  * @license
