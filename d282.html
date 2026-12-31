@@ -138,6 +138,11 @@ button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .rot{display:none}
 @media (orientation:portrait) and (max-width:700px){.rot{display:block;position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:15px;font-weight:700;line-height:1.6;pointer-events:none}.nav button{padding:10px 24px}}
 @media (orientation:landscape) and (max-height:500px){.viewport{height:100%}.nav{position:static;height:0}.nav button{position:fixed;top:50%;transform:translateY(-50%);z-index:20;padding:14px 8px;font-size:13px;background:rgba(23,24,26,.75);color:#fff}#prev{left:calc(6px + env(safe-area-inset-left,0px))}#next{right:calc(6px + env(safe-area-inset-right,0px))}#pos{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:8px;font-size:12px;z-index:20}}
+/* スマホを縦に持ったまま、画面を90度回して大きく見る */
+.rot button{pointer-events:auto;font:inherit;border:0;border-radius:99px;background:#fff;color:#17181a;padding:11px 24px 12px}
+body.turn{position:fixed;top:0;left:100vw;margin:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+body.turn .rot{left:auto;right:16px;bottom:6px;font-size:13px}body.turn .rot button{padding:8px 16px 9px}
+@media (orientation:landscape){body.turn{position:static;width:auto;height:100%;transform:none}}
 </style><div class="viewport"><div class="deck" id="deck"><script>(function(){var d=document.getElementById('deck')||document.querySelector('.deck'),f=function(){var v=d.parentElement;d.style.transform='translate(-50%,-50%) scale('+Math.min(v.clientWidth/1280,v.clientHeight/720)+')'};f();addEventListener('resize',f);addEventListener('load',f)})()</script>
 
 <section class="slide nc" data-name="cover"><svg class="a" style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720"><path d="M0 0H560L452 720H0Z" fill="#1d4f82"/><path d="M560 0H578L470 720H452Z" fill="#ffc21f"/></svg>
@@ -195,7 +200,7 @@ button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 </section>
 
 </div></div>
-<div class="rot">スマホを横向きにすると大きく見られます</div>
+<div class="rot"><button type="button">横にして大きく見る</button></div>
 <div class="nav"><button type="button" id="prev">前へ</button><span id="pos">読み込み中</span><button type="button" id="next">次へ</button></div>
 <script>
 const $=i=>document.getElementById(i),deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0;
@@ -227,4 +232,4 @@ $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key))show(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))show(cur-1);});
 const byHash=()=>{const i=slides.findIndex(s=>s.dataset.name===location.hash.slice(1));show(i<0?0:i);};
 addEventListener('hashchange',byHash);addEventListener('resize',fit);fit();byHash();
-</script><script>addEventListener('load',function(){document.querySelectorAll('img[loading=lazy]').forEach(function(e){e.loading='eager'})})</script></body></html>
+</script><script>addEventListener('load',function(){document.querySelectorAll('img[loading=lazy]').forEach(function(e){e.loading='eager'})})</script><script>document.querySelector('.rot button').onclick=e=>{const t=document.body.classList.toggle('turn');e.target.textContent=t?'縦に戻す':'横にして大きく見る';dispatchEvent(new Event('resize'))}</script></body></html>
